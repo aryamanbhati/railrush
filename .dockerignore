@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.git
+.github
+coverage
+tests
+k8s
+scripts
+README.md
+CLAUDE*.md

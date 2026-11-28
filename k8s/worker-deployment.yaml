@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: railrush-worker
+  labels: { app: railrush-worker }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: railrush-worker } }
+  template:
+    metadata: { labels: { app: railrush-worker } }
+    spec:
+      containers:
+        - name: worker
+          image: railrush:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVICE
+              value: worker
+          envFrom:
+            - configMapRef: { name: railrush-config }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: railrush-sweeper
+  labels: { app: railrush-sweeper }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: railrush-sweeper } }
+  template:
+    metadata: { labels: { app: railrush-sweeper } }
+    spec:
+      containers:
+        - name: sweeper
+          image: railrush:local
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SERVICE
+              value: sweeper
+          envFrom:
+            - configMapRef: { name: railrush-config }
+          resources:
+            requests: { cpu: "50m", memory: "64Mi" }
+            limits:   { cpu: "200m", memory: "256Mi" }

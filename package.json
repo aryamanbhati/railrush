@@ -1,0 +1,40 @@
+{
+  "name": "railrush",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Concurrency-safe flash booking engine (Kafka + Redis Lua + Postgres + WebSockets)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:api": "SERVICE=api node src/index.js",
+    "start:worker": "SERVICE=worker node src/index.js",
+    "start:ws": "SERVICE=ws node src/index.js",
+    "start:sweeper": "SERVICE=sweeper node src/index.js",
+    "seed": "node src/db/seed.js",
+    "migrate": "node src/db/migrate.js",
+    "test": "jest --runInBand --detectOpenHandles",
+    "test:concurrency": "jest tests/concurrency.test.js --runInBand",
+    "lint": "echo \"(skip)\" && exit 0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.12.0",
+    "pino": "^9.3.2",
+    "pino-http": "^10.2.0",
+    "uuid": "^10.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000
+  }
+}

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: railrush-config
+data:
+  KAFKA_BROKERS: "kafka:9092"
+  REDIS_URL: "redis://redis:6379"
+  DATABASE_URL: "postgres://railrush:railrush@postgres:5432/railrush"
+  LOG_LEVEL: "info"
+  HOLD_TTL_SECONDS: "300"
